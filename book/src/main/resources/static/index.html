@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Library Book Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+
+
+</head>
+<body>
+  <h1>📚 Library Book Manager</h1>
+  <div class="container"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Book Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Library Management</h1>
+
+  <div class="form">
+    <input type="text" id="title" placeholder="Book Title" />
+    <input type="text" id="author" placeholder="Author" />
+    <input type="date" id="date" />
+    <button onclick="addBook()">Add Book</button>
+  </div>
+
+  <ul id="book-list"></ul>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+    <input type="number" id="bookId" placeholder="Book ID (for update/delete)">
+    <input type="text" id="title" placeholder="Book Title">
+    <input type="text" id="author" placeholder="Author">
+    <input type="date" id="publishedDate" placeholder="Published Date">
+    <div>
+      <button onclick="getBooks()">Get All</button>
+      <button onclick="addBook()">Add</button>
+      <button onclick="updateBook()">Update</button>
+      <button onclick="deleteBook()">Delete</button>
+    </div>
+
+    <div class="book-list" id="bookList"></div>
+  </div>
+
+  <script>
+    const apiBase = 'http://localhost:8080/books';
+
+    function getBooks() {
+      fetch(apiBase)
+        .then(res => res.json())
+        .then(data => {
+          let table = `<table><tr><th>ID</th><th>Title</th><th>Author</th><th>Published</th></tr>`;
+          data.forEach(book => {
+            table += `<tr><td>${book.id}</td><td>${book.title}</td><td>${book.author}</td><td>${book.publishedDate}</td></tr>`;
+          });
+          table += `</table>`;
+          document.getElementById("bookList").innerHTML = table;
+        });
+    }
+
+    function addBook() {
+      const book = {
+        title: document.getElementById("title").value,
+        author: document.getElementById("author").value,
+        publishedDate: document.getElementById("publishedDate").value,
+      };
+      fetch(apiBase, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(book)
+      }).then(() => getBooks());
+    }
+
+    function updateBook() {
+      const id = document.getElementById("bookId").value;
+      const book = {
+        title: document.getElementById("title").value,
+        author: document.getElementById("author").value,
+        publishedDate: document.getElementById("publishedDate").value,
+      };
+      fetch(`${apiBase}/${id}`, {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(book)
+      }).then(() => getBooks());
+    }
+
+    function deleteBook() {
+      const id = document.getElementById("bookId").value;
+      fetch(`${apiBase}/${id}`, { method: 'DELETE' })
+        .then(() => getBooks());
+    }
+  </script>
+</body>
+</html>
